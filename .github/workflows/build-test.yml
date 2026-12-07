@@ -18,59 +18,17 @@ env:
   QT_ANDROID_KEYSTORE_KEY_PASS: ${{ secrets.ANDROID_KEYSTORE_KEY_PASS }}
 
 jobs:
-  update-tag:
-    runs-on: ubuntu-latest
+  release-for-linux:
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Update continuous tag
+      - name: Build for Linux
         run: |
-          git config --global user.email "x-tools@outlook.com"
-          git config --global user.name "x-tools-author"
-          git tag -d continuous || true
-          git push origin --delete continuous || true
-          git tag continuous
-          git push origin continuous -f
-  update-release:
-    runs-on: ubuntu-latest
-    needs: update-tag
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Delete Release
+          docker run --rm --privileged -v ${{ github.workspace }}:/workspace ${{ env.DOCKER_IMAGE }} /bin/bash -c "\
+          cd /workspace && chmod +x ./scripts/ci-build-ubuntu-20.04.sh && ./scripts/ci-build-ubuntu-20.04.sh"
+      - name: Upload Release Asset for Linux
         run: |
-          gh release delete continuous -y || true
-      - name: Create Release
-        run: |
-          gh release create continuous --title "Continuous Build" --notes-file res/files/release.md --prerelease
-  release-for-windows:
-    needs: update-release
-    runs-on: windows-2022
-    strategy:
-      fail-fast: false
-      matrix:
-        ci_action: ["Win7"]
-    steps:
-      - name: Pull code
-        uses: actions/checkout@v4
-      - name: Setup cmake
-        uses: jwlawson/actions-setup-cmake@v2
-        with:
-          cmake-version: "4.1.x"
-      - name: Use cmake
-        run: cmake --version
-      - name: Build for Windows 10
-        if: ${{ matrix.ci_action == 'Win10' }}
-        uses: ./.github/actions/ci-windows
-        with:
-          tag: continuous
-      - name: Build for Windows 7
-        if: ${{ matrix.ci_action == 'Win7' }}
-        uses: ./.github/actions/ci-windows-7
-        with:
-          tag: continuous
-      - name: Build for Windows XP
-        if: ${{ matrix.ci_action == 'WinXP' }}
-        uses: ./.github/actions/ci-windows-xp
-        with:
-          tag: continuous
+          dir bin/6.8.3/Linux/Release
+          find bin/6.8.3/Linux/Release/xTools-linux -name "*.deb" -exec ls -l {} \;
+          find bin/6.8.3/Linux/Release/xTools-linux -name "*.AppImage" -exec ls -l {} \;
