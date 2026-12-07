@@ -30,7 +30,6 @@ jobs:
       - name: Use cmake
         run: cmake --version
       - name: Build for Windows 10
-        if: ${{ matrix.ci_action == 'Win10' }}
         uses: ./.github/actions/ci-windows
         with:
           tag: continuous
