@@ -30,6 +30,7 @@ runs:
     - name: Checking for Artifacts
       shell: cmd
       run: |
+        dir bin\6.10.3\Windows\Release\xTools-zip
         for %%f in (bin\6.10.3\Windows\Release\xTools-zip\*.zip) do echo "%%f"
     - name: Upload Release Asset for Windows
       if: ${{ inputs.tag != '' }}
