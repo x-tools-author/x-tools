@@ -21,6 +21,8 @@ jobs:
   release-for-linux:
     runs-on: windows-2022
     steps:
+      - name: Pull code
+        uses: actions/checkout@v4
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
