@@ -19,16 +19,27 @@ env:
 
 jobs:
   release-for-linux:
-    runs-on: ubuntu-22.04
+    runs-on: windows-2022
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Build for Linux
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.10.3"
+          target: "desktop"
+          arch: "win64_msvc2022_64"
+          dir: "${{ github.workspace }}"
+          modules: "qtcharts qtserialbus qtserialport qtwebsockets"
+      - name: Build for Windows
+        shell: cmd
         run: |
-          docker run --rm --privileged -v ${{ github.workspace }}:/workspace ${{ env.DOCKER_IMAGE }} /bin/bash -c "\
-          cd /workspace && chmod +x ./scripts/ci-build-ubuntu-20.04.sh && ./scripts/ci-build-ubuntu-20.04.sh"
-      - name: Upload Release Asset for Linux
+          git fetch --tags
+          mkdir build
+          cd build
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
+          cmake -DCMAKE_PREFIX_PATH='${{ github.workspace }}/Qt/6.10.3/win64_msvc2022_64' -DCMAKE_BUILD_TYPE=Release -DX_VERSION_OVERRIDE:STRING=${{ inputs.tag }} -G "Ninja" ../
+          cmake --build . --target all
+          cmake --build . --target xTools_zip
+      - name: Checking for Artifacts
+        shell: cmd
         run: |
-          dir bin/6.8.3/Linux/Release
-          find bin/6.8.3/Linux/Release/xTools-linux -name "*.deb" -exec ls -l {} \;
-          find bin/6.8.3/Linux/Release/xTools-linux -name "*.AppImage" -exec ls -l {} \;
+          dir bin\6.10.3\Windows\Release\xTools-zip
