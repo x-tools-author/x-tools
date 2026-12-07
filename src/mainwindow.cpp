@@ -266,7 +266,7 @@ void MainWindow::initMenuBar()
 void MainWindow::initFileMenu()
 {
     QList<QAction*> existingActions = m_fileMenu->actions();
-#if defined(Q_OS_WIN) || defined(Q_OS_LINUX) || defined(Q_OS_MAC)
+#if defined(Q_OS_WIN) || defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
     QMenu* newMenu = m_fileMenu->addMenu(tr("New Window"));
     m_fileMenu->addMenu(newMenu);
     const QList<QAction*> actions = m_xPageMgr->newWindowActions();

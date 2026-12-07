@@ -157,7 +157,7 @@ private:
     QString translationsPath() const
     {
         QString path = QCoreApplication::applicationDirPath();
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
         path += "/../Resources";
 #endif
         path += "/translations/";
