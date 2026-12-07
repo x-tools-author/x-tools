@@ -108,7 +108,7 @@ xFlow::~xFlow()
     delete ui;
 }
 
-QJsonObject xFlow::save()
+QJsonObject xFlow::save() const
 {
     xFlowParameterKeys keys;
     QJsonObject obj;

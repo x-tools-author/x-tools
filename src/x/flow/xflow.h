@@ -36,8 +36,8 @@ public:
     explicit xFlow(QWidget *parent = nullptr);
     ~xFlow() override;
 
-    QJsonObject save();
-    void load(const QJsonObject &obj);
+    QJsonObject save() const override;
+    void load(const QJsonObject &obj) override;
     NodeEditor *nodeEditor() const;
 
     Q_INVOKABLE void outputBytes(const QString &txt, int channel);
