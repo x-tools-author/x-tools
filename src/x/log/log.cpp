@@ -10,6 +10,10 @@
 
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QMetaObject>
+#include <QPointer>
+#include <QThread>
+#include <QTimer>
 
 #include "logfilter.h"
 #include "logmodel.h"
@@ -30,14 +34,18 @@ public:
     }
     ~LogPrivate() override
     {
-        if (m_logView) {
-            m_logView->deleteLater();
-            m_logView = nullptr;
+        // The view is reparented into the xLog page's layout, so it is normally destroyed with
+        // the main window, long before this (singleton) object. QPointer keeps us from calling
+        // deleteLater() on a dangling pointer, which used to abort the app on quit.
+        // deleteLater() is useless here anyway: the event loop has already stopped.
+        if (!m_logView.isNull() && m_logView->parent() == nullptr) {
+            delete m_logView;
         }
+        m_logView = nullptr;
     }
 
 public:
-    LogView* m_logView{nullptr};
+    QPointer<LogView> m_logView;
     LogModel* m_model{nullptr};
     LogFilter* m_filter{nullptr};
 
@@ -51,7 +59,12 @@ Log::Log(QObject* parent)
     d = new LogPrivate(this);
 }
 
-Log::~Log() {}
+Log::~Log()
+{
+    // Destroy the private object while this object is still alive.
+    delete d;
+    d = nullptr;
+}
 
 Log& Log::singleton()
 {
@@ -61,13 +74,19 @@ Log& Log::singleton()
 
 void Log::messageHandler(QtMsgType type, const QMessageLogContext& context, const QString& msg)
 {
+    // Qt may still emit messages after QCoreApplication has been destroyed. Ignore them: the
+    // Log singleton and its model/view are no longer valid at that point.
+    if (!QCoreApplication::instance()) {
+        return;
+    }
+
     QString category = QString::fromUtf8(context.category);
     xLogMgr.addLogMessage(type, category, msg, QDateTime::currentDateTime());
 }
 
 QWidget* Log::logView() const
 {
-    if (d->m_logView == nullptr) {
+    if (d->m_logView.isNull()) {
         d->m_logView = new LogView();
         d->m_logView->setModel(d->m_filter);
 #if 1
@@ -78,7 +97,7 @@ QWidget* Log::logView() const
 #endif
     }
 
-    return d->m_logView;
+    return d->m_logView.data();
 }
 
 void Log::addLogMessage(QtMsgType type,
@@ -86,12 +105,31 @@ void Log::addLogMessage(QtMsgType type,
                         const QString& message,
                         const QDateTime& timestamp)
 {
-    if (d->m_logView && d->m_logView->isDisableLog()) {
+    if (!d || !QCoreApplication::instance()) {
+        return;
+    }
+
+    // The Qt message handler is global: it can be called from any worker thread, while the item
+    // model and its view must only be touched from the thread this object lives in (the GUI
+    // thread). Marshal the call instead of emitting model signals from a foreign thread.
+    if (QThread::currentThread() != thread()) {
+        auto handler = [this, type, category, message, timestamp]() {
+            addLogMessage(type, category, message, timestamp);
+        };
+#if QT_VERSION >= QT_VERSION_CHECK(5, 10, 0)
+        QMetaObject::invokeMethod(this, handler, Qt::QueuedConnection);
+#else
+        QTimer::singleShot(0, this, handler);
+#endif
+        return;
+    }
+
+    if (!d->m_logView.isNull() && d->m_logView->isDisableLog()) {
         return;
     }
 
     d->m_model->addLogMessage(LogModel::LogMessageItem{timestamp, type, category, message});
-    if (d->m_logView) {
+    if (!d->m_logView.isNull()) {
         d->m_logView->addLogCategory(category);
     }
 }
@@ -99,13 +137,13 @@ void Log::addLogMessage(QtMsgType type,
 QJsonObject Log::save()
 {
     QJsonObject obj;
-    obj.insert("logView", d->m_logView ? d->m_logView->save() : QJsonObject{});
+    obj.insert("logView", d->m_logView.isNull() ? QJsonObject{} : d->m_logView->save());
     return obj;
 }
 
 void Log::load(const QJsonObject& obj)
 {
-    if (obj.contains("logView") && d->m_logView) {
+    if (obj.contains("logView") && !d->m_logView.isNull()) {
         d->m_logView->load(obj.value("logView").toObject());
     }
 }

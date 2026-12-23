@@ -161,7 +161,8 @@ void LogView::scrollToBottom()
 
 bool LogView::isDisableLog()
 {
-    return d->ui->toolButtonScrolling->isChecked();
+    // "Disable log" is a check box, not the "scroll to bottom" tool button.
+    return d->ui->checkBoxDisable->isChecked();
 }
 
 QJsonObject LogView::save()

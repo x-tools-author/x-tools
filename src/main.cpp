@@ -23,7 +23,8 @@
 int main(int argc, char *argv[])
 {
 #if X_ENABLE_LOG
-    qInstallMessageHandler(xLog::Log::messageHandler);
+    // Remember the previous handler so that it can be restored before shutdown.
+    QtMessageHandler previousMessageHandler = qInstallMessageHandler(xLog::Log::messageHandler);
 #endif
 
     Application::setOrganizationName("xTools");
@@ -65,5 +66,15 @@ int main(int argc, char *argv[])
     });
 #endif
 
-    return Application::exec();
+    const int ret = Application::exec();
+
+#if X_ENABLE_LOG
+    // Restore the default handler as soon as the event loop has stopped. Qt (in particular the
+    // macOS cocoa platform plugin) still emits warnings while the widgets and the application
+    // object are being destroyed. Letting them reach xLog::Log::messageHandler() would touch
+    // objects that are already gone, which aborts the process on quit.
+    qInstallMessageHandler(previousMessageHandler);
+#endif
+
+    return ret;
 }
