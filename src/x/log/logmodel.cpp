@@ -20,8 +20,8 @@ public:
     LogModelPrivate(LogModel* q_ptr)
         : QObject(q_ptr)
         , q(q_ptr)
-    {}
-    ~LogModelPrivate() override {}
+    { }
+    ~LogModelPrivate() override { }
 
 public:
     QList<LogModel::LogMessageItem> m_logMessages;
@@ -37,7 +37,7 @@ LogModel::LogModel(QObject* parent)
     d = new LogModelPrivate(this);
 }
 
-LogModel::~LogModel() {}
+LogModel::~LogModel() { }
 
 void LogModel::addLogMessage(const LogMessageItem& item)
 {
@@ -119,8 +119,6 @@ QVariant LogModel::data(const QModelIndex& index, int role) const
         }
     }
 
-    const LogMessageItem& item = d->m_logMessages.at(row);
-
     return QVariant();
 }
 
@@ -164,7 +162,8 @@ QVariant LogModel::headerData(int section, Qt::Orientation orientation, int role
             return QString::number(section + 1);
         }
     }
-    return QVariant();
+
+    return QAbstractTableModel::headerData(section, orientation, role);
 }
 
 } // namespace xLog
