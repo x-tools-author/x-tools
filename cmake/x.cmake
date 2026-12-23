@@ -170,10 +170,10 @@ function(x_deploy_resources TARGET)
   else()
     set(dst_dir $<TARGET_FILE_DIR:${TARGET}>/scripts)
   endif()
-  make_directory(${dst_dir})
   add_custom_command(
     TARGET ${TARGET}
     POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${dst_dir}
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/res/scripts ${dst_dir}
     COMMENT "Copy lua scripts to output dir")
 endfunction()

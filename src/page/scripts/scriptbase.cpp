@@ -102,7 +102,7 @@ QStringList ScriptBase::ignoredFiles() const
 QString ScriptBase::applicationScriptDir()
 {
     QString appDir = QApplication::applicationDirPath();
-#if defined(Q_OS_MAC)
+#if defined(Q_OS_MACOS)
     appDir += QString("/../Resources");
 #endif
     QString dir = appDir + QString("/scripts/") + scriptDir();
