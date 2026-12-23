@@ -107,6 +107,14 @@ function(x_generate_translations target)
       qt_add_lupdate(${target} TS_FILES ${APP_TS_FILES})
       qt_add_lrelease(${target} TS_FILES ${APP_TS_FILES})
     endif()
+
+    # qt_add_lrelease() creates its own (ALL) custom target, which is independent of ${target}.
+    # Without an explicit dependency, ${target} can be linked first and its POST_BUILD commands
+    # run before any .qm file exists. The old "|| cmake -E true" swallowed that failure, so the
+    # .qm files were generated afterwards in the build tree but never copied into the bundle.
+    if(TARGET ${target}_lrelease)
+      add_dependencies(${target} ${target}_lrelease)
+    endif()
   endif()
 
   if(TARGET ${target}_lupdate)
@@ -124,20 +132,18 @@ function(x_generate_translations target)
 
   # Copy qm files to deploy dir...
   if(APPLE)
-    add_custom_command(
-      TARGET ${target}
-      POST_BUILD
-      COMMAND
-        ${CMAKE_COMMAND} -E copy_directory_if_different ${out_dir}
-        "$<TARGET_BUNDLE_DIR:${target}>/Contents/Resources/translations/" "||" ${CMAKE_COMMAND} -E
-        true
-      COMMENT "Generate translations for ${target}...")
+    set(x_qm_deploy_dir "$<TARGET_BUNDLE_DIR:${target}>/Contents/Resources/translations")
   else()
-    add_custom_command(
-      TARGET ${target}
-      POST_BUILD
-      COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different ${out_dir}
-              "$<TARGET_FILE_DIR:${target}>/translations/" "||" ${CMAKE_COMMAND} -E true
-      COMMENT "Generate translations for ${target}...")
+    set(x_qm_deploy_dir "$<TARGET_FILE_DIR:${target}>/translations")
   endif()
+
+  # Do not swallow copy errors: a missing/empty qm directory must break the build instead of
+  # silently shipping a bundle without translations (language switching depends on these files).
+  add_custom_command(
+    TARGET ${target}
+    POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${x_qm_deploy_dir}"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${out_dir}" "${x_qm_deploy_dir}"
+    COMMENT "Copy translation qm files for ${target}..."
+    VERBATIM)
 endfunction()

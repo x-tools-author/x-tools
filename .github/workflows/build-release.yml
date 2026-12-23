@@ -141,6 +141,15 @@ jobs:
           cmake ../ -DCMAKE_PREFIX_PATH='${{ github.workspace }}/Qt/${{env.QT_VERSION}}/clang_64/lib/cmake/Qt6' -DCMAKE_BUILD_TYPE:STRING=Release -DX_VERSION_OVERRIDE:STRING=${{ github.ref_name }}
           cmake --build . --target all
           cmake --build . --target xTools_dmg
+      - name: Verify translations in macOS app bundle
+        shell: bash
+        run: |
+          bundle="bin/${{ env.QT_VERSION }}/Darwin/Release/xTools/xTools.app/Contents/Resources/translations"
+          qm_count=$(find "$bundle" -name "*.qm" | wc -l | tr -d '[:space:]')
+          ts_count=$(find res/translations -name "*.ts" | wc -l | tr -d '[:space:]')
+          echo "qm files in bundle: $qm_count, ts files in source: $ts_count"
+          test "$qm_count" -gt 0
+          test "$qm_count" -eq "$ts_count"
       - name: Upload Release Asset for macOS
         run: |
           ls bin/${{env.QT_VERSION}}/Darwin/Release/xTools
