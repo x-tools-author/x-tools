@@ -131,7 +131,7 @@ LogView::LogView(QWidget* parent)
     d = new LogViewPrivate(this);
 }
 
-LogView::~LogView() {}
+LogView::~LogView() { }
 
 void LogView::setModel(QAbstractItemModel* model)
 {
