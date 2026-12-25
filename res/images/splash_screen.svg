@@ -1,115 +1,136 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" fill="none">
   <defs>
-    <linearGradient id="bg" x1="36" y1="24" x2="636" y2="252" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#07111F" />
-      <stop offset="0.55" stop-color="#0B2440" />
-      <stop offset="1" stop-color="#12385C" />
+    <linearGradient id="bg" x1="0" y1="0" x2="680" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#060C16" />
+      <stop offset="0.55" stop-color="#0A1C30" />
+      <stop offset="1" stop-color="#071523" />
     </linearGradient>
-    <linearGradient id="accent" x1="48" y1="54" x2="252" y2="186" gradientUnits="userSpaceOnUse">
+    <linearGradient id="accent" x1="112" y1="102" x2="620" y2="280" gradientUnits="userSpaceOnUse">
       <stop stop-color="#35E0C7" />
       <stop offset="1" stop-color="#2F8CFF" />
     </linearGradient>
-    <linearGradient id="chart" x1="330" y1="86" x2="512" y2="86" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#34D1BF" />
-      <stop offset="1" stop-color="#78A6FF" />
-    </linearGradient>
-    <filter id="shadow" x="0" y="0" width="680" height="300" filterUnits="userSpaceOnUse"
-      color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#020812" flood-opacity="0.38" />
-    </filter>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#1B5C86" stop-opacity="0.38" />
+      <stop offset="1" stop-color="#1B5C86" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#35E0C7" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#35E0C7" stop-opacity="0" />
+    </radialGradient>
   </defs>
 
-  <rect width="680" height="300" rx="8" fill="url(#bg)" />
-  <g opacity="0.17">
-    <circle cx="108" cy="56" r="94" stroke="#7EC7FF" stroke-width="1.5" />
-    <circle cx="122" cy="122" r="132" stroke="#35E0C7" stroke-width="1.2" />
-    <path d="M34 178C78 134 112 120 160 122C208 124 230 148 276 144" stroke="#7EC7FF" stroke-width="1.4"
-      stroke-linecap="round" />
-    <path d="M40 196C88 172 132 174 170 188C208 202 246 212 294 196" stroke="#35E0C7" stroke-width="1.2"
-      stroke-linecap="round" />
+  <!-- Background -->
+  <rect width="680" height="300" rx="10" fill="url(#bg)" />
+  <ellipse cx="460" cy="132" rx="270" ry="180" fill="url(#glow)" />
+  <circle cx="150" cy="140" r="130" fill="url(#glowCyan)" />
+
+  <!-- Faint tech grid -->
+  <g stroke="#2E6E9E" stroke-width="0.8" stroke-opacity="0.09">
+    <path d="M40 0V300 M80 0V300 M120 0V300 M160 0V300 M200 0V300 M240 0V300 M280 0V300 M320 0V300 M360 0V300 M400 0V300 M440 0V300 M480 0V300 M520 0V300 M560 0V300 M600 0V300 M640 0V300" />
+    <path d="M0 20H680 M0 60H680 M0 100H680 M0 140H680 M0 180H680 M0 220H680 M0 260H680" />
+  </g>
+  <g fill="#4E9BD0" fill-opacity="0.35">
+    <circle cx="40" cy="60" r="1.6" /><circle cx="200" cy="60" r="1.6" /><circle cx="440" cy="60" r="1.6" /><circle cx="640" cy="60" r="1.6" />
+    <circle cx="120" cy="220" r="1.6" /><circle cx="360" cy="220" r="1.6" /><circle cx="600" cy="220" r="1.6" />
   </g>
 
-  <g filter="url(#shadow)">
-    <rect x="26" y="24" width="628" height="216" rx="20" fill="#0A1A2D" fill-opacity="0.42" />
+  <!-- Ambient arcs & HUD corners -->
+  <g fill="none" stroke-width="1.2" opacity="0.26">
+    <circle cx="18" cy="36" r="150" stroke="#2F8CFF" stroke-dasharray="2 9" />
+    <circle cx="676" cy="252" r="172" stroke="#35E0C7" stroke-dasharray="2 9" stroke-opacity="0.7" />
+  </g>
+  <g stroke="#4E9BD0" stroke-opacity="0.45" stroke-width="1.4" fill="none" stroke-linecap="round">
+    <path d="M22 46V32Q22 22 32 22H46" />
+    <path d="M634 22H648Q658 22 658 32V46" />
   </g>
 
+  <!-- Emblem: an X-shaped link hub with four device ports -->
   <g>
-    <rect x="44" y="46" width="72" height="72" rx="18" fill="#0E2036" stroke="#2E96FF" stroke-opacity="0.55" />
-    <circle cx="80" cy="82" r="20" fill="url(#accent)" />
-    <path d="M80 63V101" stroke="#E7FBFF" stroke-width="2.8" stroke-linecap="round" />
-    <path d="M61 82H99" stroke="#E7FBFF" stroke-width="2.8" stroke-linecap="round" />
-    <circle cx="80" cy="82" r="6" fill="#08111E" />
-    <circle cx="80" cy="82" r="3" fill="#E7FBFF" />
+    <circle cx="150" cy="140" r="70" fill="none" stroke="#2E6E9E" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 8" />
+    <path d="M150 70A70 70 0 0 1 214 116" fill="none" stroke="#35E0C7" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+    <path d="M150 210A70 70 0 0 1 96 198" fill="none" stroke="#2F8CFF" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+    <circle cx="150" cy="140" r="54" fill="none" stroke="#1D4667" stroke-width="1" />
+
+    <g stroke="#2F8CFF" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round">
+      <path d="M150 70V54 M150 210V226 M80 140H64 M220 140H236" />
+    </g>
+    <g fill="#0A1C30" stroke="#4E9BD0" stroke-width="1.4">
+      <circle cx="150" cy="52" r="4" /><circle cx="150" cy="228" r="4" />
+      <circle cx="62" cy="140" r="4" /><circle cx="238" cy="140" r="4" />
+    </g>
+
+    <rect x="112" y="102" width="76" height="76" rx="20" fill="#0B2034" stroke="#3B8FD6" stroke-opacity="0.7" stroke-width="1.5" />
+    <path d="M130 120L170 160 M170 120L130 160" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" />
+    <g fill="#E7FBFF">
+      <circle cx="130" cy="120" r="2.6" /><circle cx="170" cy="120" r="2.6" />
+      <circle cx="130" cy="160" r="2.6" /><circle cx="170" cy="160" r="2.6" />
+    </g>
+    <circle cx="150" cy="140" r="10" fill="#071523" stroke="#35E0C7" stroke-width="1.6" />
+    <circle cx="150" cy="140" r="4" fill="#E7FBFF" />
   </g>
 
-  <text x="132" y="88" fill="#F5FBFF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="38"
-    font-weight="700" letter-spacing="1.2">xTools</text>
-  <text x="132" y="118" fill="#89BDE6" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14"
-    font-weight="600" letter-spacing="1.1">Debug, Charts and Automation</text>
-  <text x="44" y="144" fill="#D9EEFF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="16"
-    font-weight="600">
-    <tspan x="44" dy="0">Inspect packets and visualize live data.</tspan>
-    <tspan x="44" dy="22">Automate workflows across device links.</tspan>
-  </text>
-
-  <g font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.05">
-    <rect x="44" y="180" width="68" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="78" y="194" fill="#BFE8FF" text-anchor="middle">SERIAL</text>
-    <rect x="120" y="180" width="84" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="162" y="194" fill="#BFE8FF" text-anchor="middle">TCP / UDP</text>
-    <rect x="212" y="180" width="48" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="236" y="194" fill="#BFE8FF" text-anchor="middle">BLE</text>
-    <rect x="268" y="180" width="64" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="300" y="194" fill="#BFE8FF" text-anchor="middle">CHARTS</text>
-
-    <rect x="44" y="206" width="96" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="92" y="220" fill="#BFE8FF" text-anchor="middle">WEBSOCKET</text>
-    <rect x="148" y="206" width="76" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="186" y="220" fill="#BFE8FF" text-anchor="middle">MODBUS</text>
-    <rect x="232" y="206" width="76" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="270" y="220" fill="#BFE8FF" text-anchor="middle">CANBUS</text>
-    <rect x="316" y="206" width="56" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="344" y="220" fill="#BFE8FF" text-anchor="middle">COAP</text>
-
-    <rect x="44" y="232" width="56" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="72" y="246" fill="#BFE8FF" text-anchor="middle">HTTP</text>
-    <rect x="108" y="232" width="58" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="137" y="246" fill="#BFE8FF" text-anchor="middle">MQTT</text>
-    <rect x="174" y="232" width="64" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="206" y="246" fill="#BFE8FF" text-anchor="middle">OPCUA</text>
-    <rect x="246" y="232" width="98" height="20" rx="10" fill="#0F2D45" stroke="#245B80" />
-    <text x="295" y="246" fill="#BFE8FF" text-anchor="middle">JAVASCRIPT</text>
-  </g>
-
+  <!-- The only text in this splash screen -->
+  <text x="264" y="152" fill="#F2FAFF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="46"
+    font-weight="600" letter-spacing="1.5">xTools</text>
   <g>
-    <rect x="412" y="38" width="224" height="194" rx="18" fill="#0B1626" stroke="#1E4466" />
-    <rect x="428" y="56" width="84" height="58" rx="12" fill="#101F32" stroke="#274B6D" />
-    <path d="M442 95H462L472 75L482 101L492 67L500 87" stroke="#4DE0C9" stroke-width="3" stroke-linecap="round"
-      stroke-linejoin="round" />
-    <circle cx="492" cy="67" r="3" fill="#4DE0C9" />
-    <rect x="524" y="56" width="92" height="58" rx="12" fill="#101F32" stroke="#274B6D" />
-    <path d="M538 95C550 79 559 91 568 83C576 76 586 92 598 73" stroke="url(#chart)" stroke-width="3"
-      stroke-linecap="round" />
-    <path d="M538 87C548 93 558 69 568 77C580 87 588 75 598 81" stroke="#2D8FFF" stroke-width="2" stroke-linecap="round"
-      opacity="0.85" />
-    <rect x="428" y="136" width="84" height="58" rx="12" fill="#101F32" stroke="#274B6D" />
-    <circle cx="444" cy="160" r="5" fill="#4DE0C9" />
-    <circle cx="470" cy="152" r="5" fill="#73B5FF" />
-    <circle cx="496" cy="170" r="5" fill="#F5FBFF" />
-    <path d="M448 157L466 154" stroke="#4DE0C9" stroke-width="2.4" stroke-linecap="round" />
-    <path d="M474 155L492 167" stroke="#73B5FF" stroke-width="2.4" stroke-linecap="round" />
-    <rect x="524" y="136" width="92" height="58" rx="12" fill="#101F32" stroke="#274B6D" />
-    <path d="M539 152H563" stroke="#9DC7E9" stroke-width="2.6" stroke-linecap="round" />
-    <path d="M539 164H585" stroke="#9DC7E9" stroke-width="2.6" stroke-linecap="round" />
-    <path d="M539 176H573" stroke="#9DC7E9" stroke-width="2.6" stroke-linecap="round" />
-    <text x="594" y="171" fill="#4DE0C9" font-family="Consolas, Segoe UI, monospace" font-size="19" font-weight="700">{
-      }</text>
+    <path d="M266 174H392" stroke="url(#accent)" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M400 174H420" stroke="#2F8CFF" stroke-opacity="0.4" stroke-width="2.4" stroke-linecap="round" />
+    <circle cx="430" cy="174" r="2" fill="#35E0C7" opacity="0.85" />
+    <circle cx="440" cy="174" r="2" fill="#35E0C7" opacity="0.5" />
+    <circle cx="450" cy="174" r="2" fill="#35E0C7" opacity="0.25" />
   </g>
 
-  <g opacity="0.9">
-    <path d="M0 256H680V292C680 296.418 676.418 300 672 300H8C3.582 300 0 296.418 0 292V256Z" fill="#07121F"
-      fill-opacity="0.78" />
-    <text x="28" y="282" fill="#85A8C6" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13"
-      font-weight="600">Workspace panels | Device links | Real-time analysis | Script automation</text>
+  <!-- Byte ticks: hex/data frame hint -->
+  <g opacity="0.7">
+    <rect x="560" y="52" width="8" height="8" rx="1.5" fill="#35E0C7" />
+    <rect x="574" y="52" width="8" height="8" rx="1.5" fill="none" stroke="#3B8FD6" stroke-width="1.2" />
+    <rect x="588" y="52" width="8" height="8" rx="1.5" fill="#35E0C7" opacity="0.65" />
+    <rect x="602" y="52" width="8" height="8" rx="1.5" fill="none" stroke="#3B8FD6" stroke-width="1.2" />
+    <rect x="616" y="52" width="8" height="8" rx="1.5" fill="#35E0C7" opacity="0.35" />
+    <rect x="630" y="52" width="8" height="8" rx="1.5" fill="none" stroke="#3B8FD6" stroke-width="1.2" />
+  </g>
+
+  <!-- Signal waveform: packet capture / real-time charts -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M444 96H636" stroke="#1D4667" stroke-width="1" stroke-dasharray="3 6" />
+    <path d="M452 116H478L488 92L500 134L510 104L520 116H556L566 100L576 126L586 116H628"
+      stroke="#4DE0C9" stroke-width="2.4" opacity="0.9" />
+    <circle cx="566" cy="100" r="3.2" fill="#4DE0C9" stroke="none" />
+  </g>
+
+  <!-- Device / protocol topology -->
+  <g fill="none" stroke="#2F8CFF" stroke-opacity="0.45" stroke-width="1.4">
+    <path d="M470 196L530 164L590 196L530 218Z" />
+    <path d="M470 196L590 196" stroke-opacity="0.22" />
+  </g>
+  <g>
+    <circle cx="470" cy="196" r="5" fill="#0B2034" stroke="#4E9BD0" stroke-width="1.6" />
+    <circle cx="530" cy="164" r="5" fill="#35E0C7" />
+    <circle cx="590" cy="196" r="5" fill="#0B2034" stroke="#4E9BD0" stroke-width="1.6" />
+    <circle cx="530" cy="218" r="5" fill="#73B5FF" />
+  </g>
+
+  <!-- Data bus with a travelling frame -->
+  <g opacity="0.6">
+    <path d="M40 240H640" stroke="#1E4A6C" stroke-width="1" />
+    <path d="M60 238h10v4H60z M86 238h10v4H86z M112 238h10v4h-10z M138 238h10v4h-10z M164 238h10v4h-10z M190 238h10v4h-10z M216 238h10v4h-10z M242 238h10v4h-10z M268 238h10v4h-10z M294 238h10v4h-10z M320 238h10v4h-10z"
+      fill="#35E0C7" fill-opacity="0.45" />
+    <path d="M430 238h10v4h-10z M456 238h10v4h-10z M482 238h10v4h-10z M508 238h10v4h-10z M534 238h10v4h-10z M560 238h10v4h-10z M586 238h10v4h-10z M612 238h10v4h-10z"
+      fill="#2F8CFF" fill-opacity="0.4" />
+    <rect x="362" y="232" width="44" height="16" rx="4" fill="#0E2A44" stroke="#3B8FD6" stroke-opacity="0.8" stroke-width="1.2" />
+    <path d="M370 238h14 M370 242h24" stroke="#4DE0C9" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+  </g>
+
+  <!-- Footer: kept clean on the left for the runtime status message -->
+  <path d="M0 258H680V290A10 10 0 0 1 670 300H10A10 10 0 0 1 0 290Z" fill="#050C16"
+    fill-opacity="0.55" />
+  <path d="M0 258H680" stroke="#173B58" stroke-width="1" />
+  <g opacity="0.75">
+    <path d="M520 279H640" stroke="#1E4A6C" stroke-width="2" stroke-linecap="round" />
+    <path d="M520 279H596" stroke="url(#accent)" stroke-width="2" stroke-linecap="round" />
+    <circle cx="596" cy="279" r="3" fill="#35E0C7" />
+    <g stroke="#3B8FD6" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round">
+      <path d="M540 273V269 M560 273V269 M580 273V269 M600 273V269 M620 273V269" />
+    </g>
   </g>
 </svg>
