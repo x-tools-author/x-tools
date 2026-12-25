@@ -109,7 +109,7 @@ xApp::xApp(int &argc, char **argv)
 #endif
 }
 
-xApp::~xApp() {}
+xApp::~xApp() { }
 
 void googleLogToQtLog(QtMsgType type, const QMessageLogContext &context, const QString &msg)
 {

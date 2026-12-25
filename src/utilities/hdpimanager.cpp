@@ -21,14 +21,15 @@ class HdpiManagerPrivate : public QObject
 public:
     HdpiManagerPrivate(HdpiManager* q_ptr)
         : q(q_ptr)
-    {}
-    ~HdpiManagerPrivate() {}
+    { }
+    ~HdpiManagerPrivate() { }
 
     void initHdpiMenu()
     {
         if (hdpiMenu) {
             return;
         }
+
 #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
         hdpiMenu = new QMenu();
         QActionGroup* actionGroup = new QActionGroup(hdpiMenu);
@@ -44,15 +45,8 @@ public:
         for (auto it = policyMap.begin(); it != policyMap.end(); ++it) {
             QString name = it.value();
             int policy = static_cast<int>(it.key());
-            auto action = hdpiMenu->addAction(name, hdpiMenu, [=]() {
-                if (!settings) {
-                    return;
-                }
-
-                this->settings->setValue(keyHdpi, policy);
-                emit q->hdpiChanged();
-            });
-
+            QAction* action = hdpiMenu->addAction(name);
+            action->setData(policy);
             actionGroup->addAction(action);
             action->setCheckable(true);
             if (policy == static_cast<int>(qApp->highDpiScaleFactorRoundingPolicy())) {
@@ -61,6 +55,15 @@ public:
         }
 
         hdpiMenu->addActions(actionGroup->actions());
+        connect(actionGroup, &QActionGroup::triggered, actionGroup, [=](QAction* a) {
+            if (!this->settings) {
+                qWarning() << "You must setup settings value first!";
+                return;
+            }
+
+            this->settings->setValue(keyHdpi, a->data().toInt());
+            emit q->hdpiChanged();
+        });
 #endif
     }
 
@@ -95,7 +98,7 @@ HdpiManager::HdpiManager(QObject* parent)
     d = new HdpiManagerPrivate(this);
 }
 
-HdpiManager::~HdpiManager() {}
+HdpiManager::~HdpiManager() { }
 
 HdpiManager& HdpiManager::singleton()
 {
