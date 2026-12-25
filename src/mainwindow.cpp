@@ -40,13 +40,9 @@
 #include <QVariant>
 #include <QWidgetAction>
 
-#include "application.h"
 #include "common/x.h"
-#include "page/page.h"
+#include "common/xapp.h"
 #include "tools/assistantfactory.h"
-#include "utilities/hdpimanager.h"
-#include "utilities/i18n.h"
-#include "utilities/stylemanager.h"
 #include "x/xpagemanager.h"
 
 #ifdef Q_OS_WIN
@@ -107,7 +103,6 @@ MainWindow::MainWindow(QWidget* parent)
 #endif
 
     winId();
-    QSettings* settings = Application::settings();
     xAPP->showSplashScreenMessage(QString("Create main window..."));
 
     auto* centralWidget = new QWidget();
@@ -303,16 +298,15 @@ void MainWindow::initToolMenu()
     QMenu* newMenu = toolMenu->addMenu(tr("New"));
     toolMenu->addSeparator();
 
-    for (auto& type : supportedAssistants) {
+    for (auto& type : const_cast<QList<int>&>(supportedAssistants)) {
         QString name = AssistantFactory::instance()->assistantName(type);
-        auto* action = new QAction(name, this);
+        QAction* action = toolMenu->addAction(name);
         QWidget* assistant = AssistantFactory::instance()->newAssistant(type);
         if (!assistant) {
             continue;
         }
 
         assistant->hide();
-        toolMenu->addAction(action);
         connect(action, &QAction::triggered, this, [=]() {
             if (assistant->isHidden()) {
                 assistant->show();
@@ -321,8 +315,7 @@ void MainWindow::initToolMenu()
             }
         });
 
-        action = new QAction(name, this);
-        newMenu->addAction(action);
+        action = newMenu->addAction(name);
         connect(action, &QAction::triggered, this, [=]() {
             QWidget* assistant = AssistantFactory::instance()->newAssistant(type);
             if (!assistant) {
@@ -437,7 +430,7 @@ void MainWindow::showQrCode()
                    << QrCodeInfo{tr("Qt QQ Group"), QString(":/res/images/qt_qq.jpg")};
 
     auto* tabWidget = new QTabWidget(&dialog);
-    for (const QrCodeInfo& var : const_cast<QList<QrCodeInfo>&>(qrCodeInfoList)) {
+    for (QrCodeInfo& var : const_cast<QList<QrCodeInfo>&>(qrCodeInfoList)) {
         auto* label = new QLabel(tabWidget);
         QPixmap pix = QPixmap::fromImage(QImage(var.qrCode));
         pix = pix.scaledToHeight(600, Qt::SmoothTransformation);
